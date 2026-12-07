@@ -1,0 +1,17 @@
+name = "medindia-healthcare-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "medindia-healthcare"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "medindia-healthcare-media"
+
+[vars]
+PUBLIC_SITE_URL = "https://YOUR-DOMAIN.example"
+ORDER_MODE = "enquiry_only"
