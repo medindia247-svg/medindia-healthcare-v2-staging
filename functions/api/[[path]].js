@@ -38,5 +38,5 @@ try{
  if(path==='admin/backup'&&method==='GET'){const out={format:'medindia-v2-backup',created_at:new Date().toISOString(),tables:{}};for(const t of TABLES){out.tables[t]=(await env.DB.prepare(`SELECT * FROM ${t}`).all()).results||[]}return json(out)}
  if(path==='admin/restore'&&method==='POST'){const b=await body(request);if(b.format!=='medindia-v2-backup'||!b.tables)return json({error:'This is not a recognised Medindia backup.'},400);return json({error:'Restore is disabled in this build to prevent accidental replacement. Download a backup and contact support before restoring.'},503)}
  return json({error:'API route not found.'},404);
- }catch(e){return json({error:path==='setup'?String(e):'Server error'},500)}
+ }catch(e){return json({error:'Server error'},500)}
 }
