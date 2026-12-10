@@ -4,7 +4,7 @@ const text=new TextEncoder();
 const safe=(v,n=5000)=>String(v??'').trim().slice(0,n);
 const slug=s=>safe(s,180).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90);
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',text.encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function passwordHash(password,salt){const k=await crypto.subtle.importKey('raw',text.encode(password),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:text.encode(salt),iterations:180000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function passwordHash(password,salt){const k=await crypto.subtle.importKey('raw',text.encode(password),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:text.encode(salt),iterations:100000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function body(req){try{return await req.json()}catch{return {}}}
 async function auth(req,env){const h=req.headers.get('authorization')||'',token=h.startsWith('Bearer ')?h.slice(7):'';if(!token)return null;const row=await env.DB.prepare('SELECT users.id,users.email,users.role FROM sessions JOIN users ON users.id=sessions.user_id WHERE sessions.token_hash=? AND sessions.expires_at>?').bind(await hash(token),Date.now()).first();return row||null}
 async function log(env,user,action,type='',entity='',details={}){await env.DB.prepare('INSERT INTO activity_log(id,actor_email,action,entity_type,entity_id,details_json) VALUES(?,?,?,?,?,?)').bind(uid(),user?.email||'system',action,type,entity,JSON.stringify(details)).run()}
