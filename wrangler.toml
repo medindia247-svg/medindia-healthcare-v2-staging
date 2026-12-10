@@ -2,5 +2,7 @@ name = "medindia-healthcare-v2-staging"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "./public"
 
-# Add the D1 binding in Cloudflare Pages > Settings > Functions > D1 database bindings.
-# Keep the database ID out of GitHub configuration until the real D1 database exists.
+[[d1_databases]]
+binding = "DB"
+database_name = "medindia-healthcare-staging"
+database_id = "e3061577-1fee-4926-b955-c2a6bec4cca9"
